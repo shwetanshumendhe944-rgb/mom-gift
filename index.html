@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome Mom ❤️</title>
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffdee9,#b5fffc);
+  text-align:center;
+}
+.page{
+  display:none;
+  padding:40px 20px;
+}
+.page.active{
+  display:block;
+}
+h1{
+  color:#d6336c;
+}
+button{
+  padding:12px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+button:hover{
+  background:#d6336c;
+}
+#scratchBox{
+  width:280px;
+  height:120px;
+  margin:20px auto;
+  background:#aaa;
+  position:relative;
+  border-radius:15px;
+}
+#msg{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  padding:10px;
+}
+canvas{
+  position:absolute;
+  inset:0;
+  border-radius:15px;
+}
+.gift{
+  font-size:80px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>Welcome Priti ❤️</h1>
+  <button onclick="next(2)">
+    Is ghar me sab ko sambhalne wali  
+    Vishal Mendhe ki dharm patni  
+    aur meri pyaari Mom
+  </button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1>Scratch Card ✍️</h1>
+  <p>Pen pakad ke scratch karo 😄</p>
+
+  <div id="scratchBox">
+    <div id="msg">
+      Ohh 😄 to scratch kar liya!  
+      Ghar ki sabse important aur pyaari member ne 💖  
+      <br><br>
+      Mummy aap bohot cute lag rahi ho 🥰
+    </div>
+    <canvas id="c"></canvas>
+  </div>
+
+  <button onclick="next(3)">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h1>Gift for You 🎁</h1>
+  <div class="gift" onclick="openGift()">🎁</div>
+  <p id="giftMsg"></p>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+/* SCRATCH EFFECT */
+const canvas=document.getElementById('c');
+const box=document.getElementById('scratchBox');
+canvas.width=box.offsetWidth;
+canvas.height=box.offsetHeight;
+const ctx=canvas.getContext('2d');
+ctx.fillStyle='#999';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+let scratching=false;
+canvas.addEventListener('mousedown',()=>scratching=true);
+canvas.addEventListener('mouseup',()=>scratching=false);
+canvas.addEventListener('mousemove',scratch);
+canvas.addEventListener('touchstart',()=>scratching=true);
+canvas.addEventListener('touchend',()=>scratching=false);
+canvas.addEventListener('touchmove',scratchTouch);
+
+function scratch(e){
+  if(!scratching)return;
+  ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath();
+  ctx.arc(e.offsetX,e.offsetY,15,0,Math.PI*2);
+  ctx.fill();
+}
+
+function scratchTouch(e){
+  e.preventDefault();
+  const rect=canvas.getBoundingClientRect();
+  const t=e.touches[0];
+  ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath();
+  ctx.arc(t.clientX-rect.left,t.clientY-rect.top,18,0,Math.PI*2);
+  ctx.fill();
+}
+
+/* GIFT */
+function openGift(){
+  document.getElementById('giftMsg').innerHTML=
+  "I LOVE YOU MOM ❤️<br>Thank you for everything 🥹💖";
+}
+</script>
+
+</body>
+  </html>
